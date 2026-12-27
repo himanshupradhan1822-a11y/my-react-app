@@ -1,6 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom"; 
-import { Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 function ProductDetails() {
   const { id } = useParams();
@@ -8,7 +8,7 @@ function ProductDetails() {
   const [products, setProducts] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  
+
   useEffect(() => {
     async function getProducts() {
       try {
@@ -16,8 +16,11 @@ function ProductDetails() {
           `https://fakestoreapi.com/products/${id}`
         );
 
-        const data = await response.json();
+        if (!response.ok) {
+          throw new Error("Product not found!");
+        }
 
+        const data = await response.json();
         setProducts(data);
 
       } catch (error) {
@@ -45,18 +48,16 @@ function ProductDetails() {
       <h1>{products.title}</h1>
 
       <p>Price: ${products.price}</p>
+
       <p>{products.description}</p>
-      <img src={products.image} alt={products.title} width="100" />
 
-      <Link to={`/products/${products.id}`}>
-        View Details
-      </Link>
-        </div>
-      )}
-  
-  ;
-
+      <img
+        src={products.image}
+        alt={products.title}
+        width="100"
+      />
+    </div>
+  );
+}
 
 export default ProductDetails;
-
-
