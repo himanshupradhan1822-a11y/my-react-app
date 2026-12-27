@@ -1,21 +1,22 @@
-import { Link } from "react-router-dom";
 
 function ProductCard({ product }) {
   return (
-    <div>
-      <img
-        src={product.image}
-        alt={product.title}
-        width="120"
-      />
+    <div className="product-card">
+      <div className="product-image">
+        <img src={product.image} alt={product.title} />
+      </div>
 
-      <h2>{product.title}</h2>
+      <div className="product-info">
+        <h3>{product.title}</h3>
 
-      <p>Price: ${product.price}</p>
+        <p className="product-category">
+          {product.category}
+        </p>
 
-      <Link to={`/products/${product.id}`}>
-        View Details
-      </Link>
+        <p className="product-price">
+          ${product.price}
+        </p>
+      </div>
     </div>
   );
 }
