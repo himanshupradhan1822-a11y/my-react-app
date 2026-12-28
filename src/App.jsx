@@ -125,6 +125,10 @@ function App() {
               path="/products/:id"
               element={<ProductDetails />}
             />
+            <Route
+  path="/products/:id"
+  element={<ProductDetails onAddToCart={addToCart} />}
+/>
           </Routes>
         </main>
 
