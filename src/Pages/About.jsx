@@ -1,8 +1,16 @@
+
 function About() {
   return (
-    <div>
+    <div className="about-page">
       <h1>About Us</h1>
-      <p>Learn more about our shopping store.</p>
+      <p>
+        Welcome to our online shopping store.
+        We provide quality products at affordable prices.
+      </p>
+      <p>
+        Our goal is to make online shopping simple
+        and enjoyable for everyone.
+      </p>
     </div>
   );
 }

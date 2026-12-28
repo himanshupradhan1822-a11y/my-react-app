@@ -5,12 +5,12 @@ import { useParams } from "react-router-dom";
 function ProductDetails() {
   const { id } = useParams();
 
-  const [products, setProducts] = useState(null);
+  const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    async function getProducts() {
+    async function getProduct() {
       try {
         const response = await fetch(
           `https://fakestoreapi.com/products/${id}`
@@ -21,41 +21,31 @@ function ProductDetails() {
         }
 
         const data = await response.json();
-        setProducts(data);
-
+        setProduct(data);
       } catch (error) {
         setError(error.message);
-        console.log(error);
-
       } finally {
         setLoading(false);
       }
     }
 
-    getProducts();
+    getProduct();
   }, [id]);
 
-  if (loading) {
-    return <h2>Loading products...</h2>;
-  }
-
-  if (error) {
-    return <h2>{error}</h2>;
-  }
+  if (loading) return <h2>Loading product...</h2>;
+  if (error) return <h2>{error}</h2>;
 
   return (
-    <div>
-      <h1>{products.title}</h1>
+    <div className="product-details">
+      <img src={product.image} alt={product.title} />
 
-      <p>Price: ${products.price}</p>
-
-      <p>{products.description}</p>
-
-      <img
-        src={products.image}
-        alt={products.title}
-        width="100"
-      />
+      <div>
+        <h1>{product.title}</h1>
+        <p>{product.category}</p>
+        <h2>${product.price}</h2>
+        <p>{product.description}</p>
+        <p>⭐ {product.rating?.rate} / 5</p>
+      </div>
     </div>
   );
 }
